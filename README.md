@@ -2,4 +2,38 @@
 
 专注 C++ 语言的本地桌面 IDE：现代 C++17 与 STL、g++ 编译链接、GDB 图形化调试、clangd 语义补全与 AI 助手。
 
-发布页：https://wjywjy074017.github.io/craftc-cpp/
+## 专属定制
+
+- 语言：C++（只保留该语言的专属工作台、模板、运行时、语言服务与 AI 规则）
+- 工具链：现代 C++17 · STL · g++ + GDB
+- AI 助手：完整保留（兼容 OpenAI 接口，默认 DeepSeek；流式输出、多轮上下文、Diff 预览、快照与原子应用、本地响应缓存、Token 统计），并按 C++ 语言专门定制。
+- 界面：低饱和 Claude 风格（暖纸底色、墨色文字、陶土主色与衬线标题，白天 / 黑夜主题）。
+
+## 下载安装
+
+- 下载页：<https://wjywjy074017.github.io/craftc-cpp/>
+- 安装包：CraftC-Cpp-0.5.8-Setup-x64.exe（217.4 MB）
+- SHA-256：`49eeeb0d6c54d16a0e5400e42014e9c128a00aa01a9aeb73e1830a7a57f8e0bb`
+- 发布页：<https://github.com/wjywjy074017/craftc-cpp/releases>
+
+## 从源码构建
+
+```powershell
+$env:CODEX_MCP_NODE_PATH = '<path-to-node.exe>'
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\package-windows.ps1 -Architecture x64 -Product cpp -CompressionLevel 9
+```
+
+## 项目结构
+
+```text
+src/                 React 渲染层、编辑器、终端、AI 面板与调试界面
+electron/            Electron 主进程、语言引擎、LSP、调试与 AI 服务
+shared/              主进程与渲染层共享类型与产品配置（product.ts）
+products.json        四款专属版的产品定义（名称、语言、仓库、更新通道、运行时裁剪）
+scripts/             打包、签名、安装升级与发布清单脚本
+docs/                GitHub Pages 下载页与 updates/latest.json 更新清单
+```
+
+## 许可证
+
+本项目自有源码采用 MIT License 开源；内置第三方组件适用各自的许可证。
